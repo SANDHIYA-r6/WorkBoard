@@ -1,0 +1,60 @@
+.task-card
+{
+    background-color: gray;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color:rgb(187, 182, 182)
+}
+
+.task-list
+{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: #1F1F21;
+}
+
+.priority-tag {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.priority-tag.high {
+    background-color: #ffcccc;
+    color: #cc0000;
+}
+
+.priority-tag.medium {
+    background-color: #fff0b3;
+    color: #996600;
+}
+
+.priority-tag.low {
+    background-color: #ccffdd;
+    color: #00802b;
+}
+.task-details {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 350px;
+    height: 100vh;
+    background-color: white;
+    padding: 25px;
+    box-shadow: -3px 0 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    box-sizing: border-box;
+    animation: slideIn 0.3s ease-out;
+}
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
