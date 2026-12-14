@@ -1,9 +1,10 @@
-.body
-{
-    /* margin: 0;
-    padding: 0; */
-    background-color: pink;
-    width: 100%;
+body {
+    margin: 0;
+    background: linear-gradient(
+        135deg,
+        #302b63 0%,
+        #6b3f83 45%,
+        #a0448b 100%
+    );
     min-height: 100vh;
-
 }

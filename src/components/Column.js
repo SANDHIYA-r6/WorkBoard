@@ -1,4 +1,5 @@
 import react from 'react';
+import { Droppable, Draggable } from '@hello-pangea/dnd';
 import{ useState } from 'react';
 import TaskCard from './TaskCard.js';
 import './TaskCard.css';
@@ -10,7 +11,7 @@ const Column = (props) =>
     const[updatedTitle, setUpdatedTitle] = useState(props.title); 
     const [showForm, setShowForm] = useState(false);
     const [newTaskTitle, setNewTaskTitle] = useState("");
-    const [tasks, setTasks] = useState([]);
+    
     const[newTaskDescription, setNewTaskDescription] = useState("");
     const [newTaskPriority, setNewTaskPriority] = useState("Medium");
     const [selectedtask, setSelectedTask] = useState(null);
@@ -35,25 +36,67 @@ const Column = (props) =>
 
             
 
-        <div className="task-list">
-            {tasks.map((task, index) => (
-                <TaskCard 
-                  key={index}
-                  title={task.title}
-                  description={task.description}
-                  priority={task.priority}
-                  onClick={() => setSelectedTask(task)}
-                  />
+        <Droppable droppableId={props.title}>
+    {(provided) => (
+        <div
+            className="task-list"
+            ref={provided.innerRef}
+            {...provided.droppableProps}
+        >
+            {props.tasks.map((task, index) => (
+                <Draggable
+                    key={task._id}
+                    draggableId={task._id}
+                    index={index}
+                >
+                    {(provided) => (
+                        <div
+                            ref={provided.innerRef}
+                            {...provided.draggableProps}
+                            {...provided.dragHandleProps}
+                        >
+                            <TaskCard
+                                title={task.title}
+                                description={task.description}
+                                priority={task.priority}
+                                onClick={() => setSelectedTask(task)}
+                                id={task._id}
+                                onDelete={props.onDeleteTask}
+                            />
+                        </div>
+                    )}
+                </Draggable>
             ))}
+            {provided.placeholder}
         </div>
+    )}
+</Droppable>
 
         {selectedtask && (
+
             <div className="task-details">
-                <h3>{selectedtask.title}</h3>
-                <p>{selectedtask.description}</p>
-                <span className={`priority-tag ${selectedtask.priority.toLowerCase()}`}>
-                    {selectedtask.priority}
-                </span>
+
+                <button className="close-button"
+                 onClick={() => setSelectedTask(null)}>
+                    ✕
+                </button>
+
+                <div className='detail-section'> 
+                    <h3>Title</h3>
+                    <p>{selectedtask.title}</p>
+                </div>
+
+                <div className='detail-section'>
+                    <h3>Description</h3>
+                    <div className='description-container'>
+                        <p>{selectedtask.description}</p>
+                    </div>
+                </div>
+                <div className='detail-section'>
+                    <h3>Priority</h3>
+                    <span className={`priority-tag ${selectedtask.priority.toLowerCase()}`}> {selectedtask.priority}
+                    </span>
+                </div>
             </div>
         )}
 
@@ -84,16 +127,19 @@ const Column = (props) =>
                     <button className="add-button"
                         onClick={() => {
                             if (newTaskTitle.trim() !== "") {
-                                const newTask = {
+                               const newTask = {
                                     title: newTaskTitle,
                                     description: newTaskDescription,
-                                    priority: newTaskPriority
+                                    priority: newTaskPriority,
+                                    status: props.title
                                 };
-                                setTasks([...tasks, newTask]);
+
+                                props.onAddTask(newTask);
+
                                 setShowForm(false);
                                 setNewTaskTitle("");
                                 setNewTaskDescription("");
-                                setNewTaskPriority("Medium");   
+                                setNewTaskPriority("Medium");  
 
                             }
                         }}
