@@ -131,3 +131,9 @@ MongoDB is used to store task information, including:
 ## GitHub Repository
 
 https://github.com/SANDHIYA-r6/WorkBoard
+
+## Demo Video
+
+Watch the WorkBoard application demo:
+
+[Click here to watch the demo](https://drive.google.com/file/d/1uKJs72zMd0Uktg5Dffq7q_3OwkFpZLt-/view?usp=sharing)
